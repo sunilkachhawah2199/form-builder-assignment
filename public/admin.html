@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form Builder Admin</title>
+    <link rel="stylesheet" href="/admin.css" />
+</head>
+
+<body>
+    <header>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h1 style="margin: 0;">Form Builder Admin</h1>
+            <a href="/index.html" target="_blank" style="text-decoration: none;">
+                <button class="primary" style="display: flex; align-items: center; gap: 8px;">
+                    <span>🌐</span>
+                    <span>View Public Forms</span>
+                </button>
+            </a>
+        </div>
+        <div class="muted small">Simple UI to call /api/admin endpoints. Provide your admin token below.</div>
+        <div class="row" style="margin-top:10px; gap:12px;">
+            <div style="flex:2; min-width: 220px;">
+                <label>Admin Token (Authorization: Bearer ...)</label>
+                <input id="token" placeholder="Paste ADMIN_TOKEN value" />
+            </div>
+            <div style="flex:1; min-width: 160px;">
+                <label>API Base</label>
+                <input id="base" value="/api/admin" />
+            </div>
+            <div style="align-self:flex-end; display:flex; gap:8px;">
+                <button class="primary" id="saveCfg">Save</button>
+                <button id="clearLog">Clear Log</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Get All Forms -->
+        <section class="card">
+            <h2>📋 Get All Forms</h2>
+            <div class="row">
+                <input id="q_isActive" placeholder="isActive (true/false optional)" style="flex: 1;" />
+                <button class="primary" data-action="getAllForms">Get All Forms</button>
+            </div>
+        </section>
+
+        <!-- Create Form -->
+        <section class="card">
+            <h2>➕ Create Form</h2>
+            <div class="grid-2">
+                <div>
+                    <label>Title</label>
+                    <input id="create_title" placeholder="e.g., Contact Form" />
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select id="create_active">
+                        <option value="true" selected>Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+            </div>
+            <label>Description</label>
+            <input id="create_desc" placeholder="Brief description of the form (optional)" />
+
+            <div style="margin-top: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <label style="margin: 0;">Form Fields</label>
+                    <button type="button" id="addFieldBtn" class="small-btn">+ Add Field</button>
+                </div>
+
+                <div id="fieldsBuilder" class="fields-builder">
+                    <div class="empty-fields-message">No fields added yet. Click "Add Field" to get started.</div>
+                </div>
+            </div>
+
+            <div id="addFieldForm" class="field-form" style="display: none;">
+                <h3 class="small" style="margin: 12px 0 8px;">New Field</h3>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Label</label>
+                        <input id="new_field_label" placeholder="e.g., Email Address" />
+                    </div>
+                    <div>
+                        <label>Field Type</label>
+                        <select id="new_field_type">
+                             <option value="text">Text</option>
+                             <option value="email">Email</option>
+                            <!-- <option value="tel">Phone</option> -->
+                             <option value="number">Number</option>
+                             <option value="textarea">Text Area</option>
+                            <option value="select">Dropdown</option>
+                             <option value="radio">Radio Buttons</option>
+                             <option value="checkbox">Checkbox</option>
+                             <option value="date">Date</option>
+                            <!-- <option value="time">Time</option> -->
+                            <option value="url">URL</option>
+                            <option value="file">File Upload (Image/PDF)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Name (internal identifier)</label>
+                        <input id="new_field_name" placeholder="e.g., email" />
+                    </div>
+                    <div>
+                        <label>Placeholder (optional)</label>
+                        <input id="new_field_placeholder" placeholder="e.g., Enter your email" />
+                    </div>
+                </div>
+                <div id="optionsContainer" style="display: none;">
+                    <label>Options (one per line)</label>
+                    <textarea id="new_field_options" placeholder="Option 1&#10;Option 2&#10;Option 3"
+                        rows="3"></textarea>
+                </div>
+                <div style="margin-top: 8px;">
+                    <label class="checkbox-label-inline">
+                        <input type="checkbox" id="new_field_required" />
+                        <span>Required field</span>
+                    </label>
+                </div>
+                <div class="row" style="margin-top: 12px;">
+                    <button type="button" id="saveFieldBtn" class="primary">Save Field</button>
+                    <button type="button" id="cancelFieldBtn">Cancel</button>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top: 16px;">
+                <button class="primary" data-action="createForm">Create Form</button>
+            </div>
+        </section>
+
+        <!-- Update Form -->
+        <section class="card">
+            <h2>✏️ Update Form</h2>
+            <label>Form ID</label>
+            <input id="formId_update" placeholder="Form ID" />
+            <div class="row" style="margin-top: 12px; justify-content: flex-end;">
+                <button type="button" id="loadFormBtn" class="secondary">Load Form</button>
+            </div>
+
+            <div id="updateFormFields" style="display: none; margin-top: 16px;">
+                <div class="grid-2">
+                    <div>
+                        <label>Title</label>
+                        <input id="update_title" placeholder="Form title" />
+                    </div>
+                    <div>
+                        <label>Status</label>
+                        <select id="update_active">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <label>Description</label>
+                <input id="update_desc" placeholder="Form description (optional)" />
+                <div class="row" style="margin-top: 12px;">
+                    <button data-action="updateForm" class="primary">Update Form</button>
+                    <button type="button" id="cancelUpdateFormBtn">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Delete Form -->
+        <section class="card">
+            <h2>🗑️ Delete Form</h2>
+            <label>Form ID</label>
+            <input id="formId_delete" placeholder="Form ID" />
+            <div class="row" style="margin-top: 12px; justify-content: flex-end;">
+                <button class="danger" data-action="deleteForm">Delete Form</button>
+            </div>
+        </section>
+
+        <!-- Add Field to Existing Form -->
+        <section class="card">
+            <h2>➕ Add Field to Form</h2>
+            <div class="grid-2">
+                <div>
+                    <label>Form ID</label>
+                    <input id="field_formId_add" placeholder="Paste Form ID here" />
+                </div>
+                <div style="align-self:end">
+                    <button type="button" id="showAddFieldBtn" class="primary">+ Add Field</button>
+                </div>
+            </div>
+
+            <div id="addExistingFieldForm" class="field-form" style="display: none; margin-top: 16px;">
+                <h4 class="small" style="margin: 12px 0 8px;">New Field Details</h4>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Label</label>
+                        <input id="existing_field_label" placeholder="e.g., Email Address" />
+                    </div>
+                    <div>
+                        <label>Field Type</label>
+                        <select id="existing_field_type">
+                            <option value="text">Text</option>
+                            <option value="email">Email</option>
+                            <option value="tel">Phone</option>
+                            <option value="number">Number</option>
+                            <option value="textarea">Text Area</option>
+                            <option value="select">Dropdown</option>
+                            <option value="radio">Radio Buttons</option>
+                            <option value="checkbox">Checkbox</option>
+                            <option value="date">Date</option>
+                            <option value="time">Time</option>
+                            <option value="url">URL</option>
+                            <option value="file">File Upload (Image/PDF)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Name (internal identifier)</label>
+                        <input id="existing_field_name" placeholder="e.g., email" />
+                    </div>
+                    <div>
+                        <label>Placeholder (optional)</label>
+                        <input id="existing_field_placeholder" placeholder="e.g., Enter your email" />
+                    </div>
+                </div>
+                <div id="existingOptionsContainer" style="display: none;">
+                    <label>Options (one per line)</label>
+                    <textarea id="existing_field_options" placeholder="Option 1&#10;Option 2&#10;Option 3"
+                        rows="3"></textarea>
+                </div>
+                <div style="margin-top: 8px;">
+                    <label class="checkbox-label-inline">
+                        <input type="checkbox" id="existing_field_required" />
+                        <span>Required field</span>
+                    </label>
+                </div>
+                <div class="row" style="margin-top: 12px;">
+                    <button type="button" data-action="addField" class="primary">Add Field to Form</button>
+                    <button type="button" id="cancelExistingFieldBtn">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Update Field -->
+        <section class="card">
+            <h2>✏️ Update Field</h2>
+            <div class="grid-2">
+                <div>
+                    <label>Form ID</label>
+                    <input id="field_formId_update" placeholder="Form ID" />
+                </div>
+                <div>
+                    <label>Field ID</label>
+                    <input id="field_fieldId_update" placeholder="Field ID" />
+                </div>
+            </div>
+            <div class="row" style="justify-content:flex-end">
+                <button type="button" id="loadFieldBtn" class="secondary">Load Field</button>
+            </div>
+
+            <div id="updateFieldForm" class="field-form" style="display: none; margin-top: 16px;">
+                <h4 class="small" style="margin: 12px 0 8px;">Update Field Details</h4>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Label</label>
+                        <input id="update_field_label" placeholder="e.g., Email Address" />
+                    </div>
+                    <div>
+                        <label>Field Type</label>
+                        <select id="update_field_type">
+                            <option value="text">Text</option>
+                            <option value="email">Email</option>
+                            <option value="tel">Phone</option>
+                            <option value="number">Number</option>
+                            <option value="textarea">Text Area</option>
+                            <option value="select">Dropdown</option>
+                            <option value="radio">Radio Buttons</option>
+                            <option value="checkbox">Checkbox</option>
+                            <option value="date">Date</option>
+                            <option value="time">Time</option>
+                            <option value="url">URL</option>
+                            <option value="file">File Upload (Image/PDF)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Field Name (internal identifier)</label>
+                        <input id="update_field_name" placeholder="e.g., email" />
+                    </div>
+                    <div>
+                        <label>Placeholder (optional)</label>
+                        <input id="update_field_placeholder" placeholder="e.g., Enter your email" />
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Order</label>
+                        <input type="number" id="update_field_order" placeholder="0" min="0" />
+                    </div>
+                    <div style="align-self:end">
+                        <label class="checkbox-label-inline">
+                            <input type="checkbox" id="update_field_required" />
+                            <span>Required field</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="updateOptionsContainer" style="display: none;">
+                    <label>Options (one per line)</label>
+                    <textarea id="update_field_options" placeholder="Option 1&#10;Option 2&#10;Option 3"
+                        rows="3"></textarea>
+                </div>
+                <div class="row" style="margin-top: 12px;">
+                    <button type="button" data-action="updateField" class="primary">Update Field</button>
+                    <button type="button" id="cancelUpdateFieldBtn">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Delete Field -->
+        <section class="card">
+            <h2>🗑️ Delete Field</h2>
+            <div class="grid-2">
+                <div>
+                    <label>Form ID</label>
+                    <input id="field_formId_delete" placeholder="Form ID" />
+                </div>
+                <div>
+                    <label>Field ID</label>
+                    <input id="field_fieldId_delete" placeholder="Field ID" />
+                </div>
+            </div>
+            <div class="row" style="margin-top: 12px; justify-content: flex-end;">
+                <button class="danger" data-action="deleteField">Delete Field</button>
+            </div>
+        </section>
+
+        <!-- Reorder Fields -->
+        <section class="card">
+            <h2>🔄 Reorder Fields</h2>
+            <div class="row">
+                <input id="reorder_formId" placeholder="Form ID" />
+                <button type="button" id="loadReorderFieldsBtn" class="secondary">Load Fields</button>
+            </div>
+
+            <div id="reorderFieldsContainer" style="display: none; margin-top: 16px;">
+                <div class="muted small" style="margin-bottom: 12px;">
+                    Drag fields to reorder them, or manually adjust the order numbers.
+                </div>
+                <div id="reorderFieldsList"></div>
+                <div class="row" style="margin-top: 12px;">
+                    <button type="button" data-action="reorderFields" class="primary">Apply Reorder</button>
+                    <button type="button" id="cancelReorderBtn">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get All Submissions -->
+        <section class="card">
+            <h2>📊 Get All Submissions</h2>
+            <div class="row" style="justify-content: flex-end;">
+                <button class="primary" data-action="getAllSubmissions">Get All Submissions</button>
+            </div>
+        </section>
+
+        <!-- Response Log -->
+        <section class="card response-card">
+            <h2>📺 Response Log</h2>
+            <div id="log" class="log">Ready.</div>
+        </section>
+    </main>
+
+    <script src="/admin.js"></script>
+</body>
+
+</html>

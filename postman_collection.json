@@ -1,0 +1,413 @@
+{
+  "info": {
+    "name": "Form Builder API",
+    "description": "Complete API collection for Form Builder",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "your-secret-admin-token-here",
+      "type": "string"
+    },
+    {
+      "key": "formId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fieldId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "submissionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Admin - Forms",
+      "item": [
+        {
+          "name": "Create Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Contact Form\",\n  \"description\": \"Get in touch with us\",\n  \"isActive\": true,\n  \"fields\": [\n    {\n      \"label\": \"Full Name\",\n      \"type\": \"text\",\n      \"name\": \"fullName\",\n      \"required\": true,\n      \"order\": 0,\n      \"validation\": {\n        \"min\": 2,\n        \"max\": 100\n      }\n    },\n    {\n      \"label\": \"Email\",\n      \"type\": \"email\",\n      \"name\": \"email\",\n      \"required\": true,\n      \"order\": 1\n    },\n    {\n      \"label\": \"Message\",\n      \"type\": \"textarea\",\n      \"name\": \"message\",\n      \"required\": true,\n      \"order\": 2,\n      \"validation\": {\n        \"min\": 10,\n        \"max\": 1000\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms"]
+            }
+          }
+        },
+        {
+          "name": "Get All Forms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms"]
+            }
+          }
+        },
+        {
+          "name": "Get Form by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Form",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Contact Form\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Form",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Fields",
+      "item": [
+        {
+          "name": "Add Field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Phone Number\",\n  \"type\": \"text\",\n  \"name\": \"phone\",\n  \"required\": false,\n  \"order\": 3,\n  \"validation\": {\n    \"regex\": \"^[0-9]{10}$\",\n    \"regexMessage\": \"Phone must be 10 digits\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}/fields",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}", "fields"]
+            }
+          }
+        },
+        {
+          "name": "Update Field",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Updated Field Label\",\n  \"required\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}/fields/{{fieldId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}", "fields", "{{fieldId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Field",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}/fields/{{fieldId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}", "fields", "{{fieldId}}"]
+            }
+          }
+        },
+        {
+          "name": "Reorder Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fieldOrders\": [\n    { \"fieldId\": \"field1_id\", \"order\": 0 },\n    { \"fieldId\": \"field2_id\", \"order\": 1 },\n    { \"fieldId\": \"field3_id\", \"order\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}/fields/reorder",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}", "fields", "reorder"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Submissions",
+      "item": [
+        {
+          "name": "Get All Submissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/submissions?page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "submissions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Form Submissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/forms/{{formId}}/submissions?page=1&limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "forms", "{{formId}}", "submissions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Submission by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/submissions/{{submissionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "submissions", "{{submissionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Submission",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/submissions/{{submissionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "submissions", "{{submissionId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public - Forms",
+      "item": [
+        {
+          "name": "List Available Forms",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/forms",
+              "host": ["{{baseUrl}}"],
+              "path": ["public", "forms"]
+            }
+          }
+        },
+        {
+          "name": "Get Form Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/public/forms/{{formId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["public", "forms", "{{formId}}"]
+            }
+          }
+        },
+        {
+          "name": "Submit Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"responses\": {\n    \"fullName\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"message\": \"This is a test message.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/forms/{{formId}}/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["public", "forms", "{{formId}}", "submit"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

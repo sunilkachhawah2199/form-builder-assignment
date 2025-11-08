@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forms</title>
+    <link rel="stylesheet" href="/public.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>📋 Available Forms</h1>
+            <p class="subtitle">Select a form below to fill out and submit</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Forms List View -->
+        <div id="formsListView" class="forms-view">
+            <div id="loadingForms" class="loading">
+                <div class="spinner"></div>
+                <p>Loading forms...</p>
+            </div>
+            <div id="formsContainer" class="forms-grid"></div>
+            <div id="noForms" class="empty-state" style="display: none;">
+                <p>No forms available at the moment.</p>
+            </div>
+        </div>
+
+        <!-- Form Submit View -->
+        <div id="formSubmitView" class="form-view" style="display: none;">
+            <button id="backToList" class="back-button">← Back to Forms</button>
+
+            <div class="form-card">
+                <div id="formHeader">
+                    <h2 id="formTitle"></h2>
+                    <p id="formDescription" class="form-description"></p>
+                </div>
+
+                <form id="submissionForm">
+                    <div id="formFields"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Submit Form</button>
+                        <button type="button" id="resetForm" class="btn-secondary">Reset</button>
+                    </div>
+                </form>
+
+                <div id="submitSuccess" class="success-message" style="display: none;">
+                    <h3>✓ Submission Successful!</h3>
+                    <p>Your form has been submitted successfully.</p>
+                    <button id="submitAnother" class="btn-primary">Submit Another Response</button>
+                </div>
+
+                <div id="submitError" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Form Builder &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script src="/public.js"></script>
+</body>
+
+</html>
