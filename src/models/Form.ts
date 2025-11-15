@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import { IForm, IField, IFieldOption, INestedField, FieldType } from '../types/index.js';
+import { IForm, IField, IFieldOption, INestedField, FieldType } from '../types/index.ts';
 
 const NestedFieldSchema = new Schema<INestedField>({
     label: { type: String, required: true },

@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { validationResult, body, param } from 'express-validator';
-import { FieldType } from '../types/index.js';
+import { FieldType } from '../types/index.ts';
 
 export const validate = (req: Request, res: Response, next: NextFunction): void => {
     const errors = validationResult(req);

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import adminRoutes from './adminRoutes.js';
-import publicRoutes from './publicRoutes.js';
+import adminRoutes from './adminRoutes.ts';
+import publicRoutes from './publicRoutes.ts';
 
 const router = Router();
 

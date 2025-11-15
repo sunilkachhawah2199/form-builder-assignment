@@ -3,9 +3,9 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import { connectDatabase } from './config/database.js';
-import routes from './routes/index.js';
-import { errorHandler } from './utils/errorHandler.js';
+import { connectDatabase } from './config/database.ts';
+import routes from './routes/index.ts';
+import { errorHandler } from './utils/errorHandler.ts';
 
 // Load environment variables
 dotenv.config();

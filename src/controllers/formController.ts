@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import { Form } from '../models/index.js';
-import { AppError } from '../utils/errorHandler.js';
-import { sanitizeInput } from '../utils/validation.js';
-import { IField } from '../types/index.js';
-import { logError } from '../config/logger.js';
+import { Form } from '../models/Form.ts';
+import { AppError } from '../utils/errorHandler.ts';
+import { sanitizeInput } from '../utils/validation.ts';
+import { IField } from '../types/index.ts';
+import { logError } from '../config/logger.ts';
 
 // Create a new form with fields
 export const createForm = async (

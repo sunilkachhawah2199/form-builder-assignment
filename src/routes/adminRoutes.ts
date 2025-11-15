@@ -9,17 +9,17 @@ import {
     updateField,
     deleteField,
     reorderFields
-} from '../controllers/formController.js';
+} from '../controllers/formController.ts';
 import {
     getAllSubmissions,
-} from '../controllers/submissionController.js';
-import { adminAuth } from '../middlewares/auth.js';
+} from '../controllers/submissionController.ts';
+import { adminAuth } from '../middlewares/auth.ts';
 import {
     createFormValidation,
     updateFormValidation,
     addFieldValidation,
     mongoIdValidation
-} from '../middlewares/validator.js';
+} from '../middlewares/validator.ts';
 
 const router = Router();
 

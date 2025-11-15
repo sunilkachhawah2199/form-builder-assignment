@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import { ISubmission } from '../types/index.js';
+import { ISubmission } from '../types/index.ts';
 
 const SubmissionSchema = new Schema<ISubmission & Document>({
     formId: {

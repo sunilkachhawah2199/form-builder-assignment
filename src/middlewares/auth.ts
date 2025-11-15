@@ -1,6 +1,6 @@
 import { Response, NextFunction } from 'express';
-import { AuthRequest } from '../types/index.js';
-import { AppError } from '../utils/errorHandler.js';
+import { AuthRequest } from '../types/index.ts';
+import { AppError } from '../utils/errorHandler.ts';
 
 export const adminAuth = (
   req: AuthRequest,

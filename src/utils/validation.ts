@@ -1,4 +1,4 @@
-import { IField, INestedField, FieldType } from '../types/index.js';
+import { IField, INestedField, FieldType } from '../types/index.ts';
 
 export const validateFieldValue = (
     field: IField | INestedField,

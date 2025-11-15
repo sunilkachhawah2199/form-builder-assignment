@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
-import { Form, Submission } from '../models/index.js';
-import { AppError } from '../utils/errorHandler.js';
-import { validateFormSubmission, sanitizeInput } from '../utils/validation.js';
-import { logError } from '../config/logger.js';
+import { Form } from '../models/Form.ts';
+import { Submission } from '../models/Submission.ts';
+import { AppError } from '../utils/errorHandler.ts';
+import { validateFormSubmission, sanitizeInput } from '../utils/validation.ts';
+import { logError } from '../config/logger.ts';
 
 // Public Controllers
 

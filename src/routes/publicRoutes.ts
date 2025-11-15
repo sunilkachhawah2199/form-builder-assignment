@@ -3,8 +3,8 @@ import {
     getPublicForms,
     getPublicFormById,
     submitForm
-} from '../controllers/submissionController.js';
-import { submitFormValidation, mongoIdValidation } from '../middlewares/validator.js';
+} from '../controllers/submissionController.ts';
+import { submitFormValidation, mongoIdValidation } from '../middlewares/validator.ts';
 
 const router = Router();
 
