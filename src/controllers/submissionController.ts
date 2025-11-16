@@ -126,22 +126,16 @@ export const submitForm = async (
             return;
         }
 
-        // Get IP address
-        const ipAddress = (req.headers['x-forwarded-for'] as string)?.split(',')[0] ||
-            req.socket.remoteAddress;
-
         // Create submission
         const submission = await Submission.create({
             formId: id,
             responses: sanitizedResponses,
-            ipAddress,
             submittedAt: new Date()
         });
 
         console.log(`[${new Date().toISOString()}] Form submitted successfully:`, {
             formId: id,
             submissionId: submission._id,
-            ipAddress
         });
 
         res.status(201).json({
